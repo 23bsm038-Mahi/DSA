@@ -1,0 +1,125 @@
+1 and 2 stack question
+//question 1
+Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
+
+An input string is valid if:
+
+Open brackets must be closed by the same type of brackets.
+Open brackets must be closed in the correct order.
+Every close bracket has a corresponding open bracket of the same type.
+ 
+
+Example 1:
+
+Input: s = "()"
+
+Output: true
+
+Example 2:
+
+Input: s = "()[]{}"
+
+Output: true
+
+Example 3:
+
+Input: s = "(]"
+
+Output: false
+
+Example 4:
+
+Input: s = "([])"
+
+Output: true
+
+Example 5:
+
+Input: s = "([)]"
+
+Output: false
+
+ 
+
+//valid parentesis
+
+Initialize empty stack
+
+for each character ch in string:
+    if ch is opening bracket:
+        push ch into stack
+    else:
+        if stack is empty:
+            return false
+        if top of stack matches ch:
+            pop stack
+        else:
+            return false
+
+if stack is empty:
+    return true
+else:
+    return false
+
+
+//question 2
+Given a string containing just the characters '(' and ')', return the length of the longest valid (well-formed) parentheses substring.
+
+ 
+
+Example 1:
+
+Input: s = "(()"
+Output: 2
+Explanation: The longest valid parentheses substring is "()".
+Example 2:
+
+Input: s = ")()())"
+Output: 4
+Explanation: The longest valid parentheses substring is "()()".
+Example 3:
+
+Input: s = ""
+Output: 0
+ 
+code//
+#include <iostream>
+#include <stack>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+int longestValidParentheses(string s)
+{
+  stack<int> st;
+  st.push(-1); // base index
+  int maxLen = 0;
+
+  for (int i = 0; i < s.length(); i++)
+  {
+    if (s[i] == '(')
+    {
+      st.push(i);
+    }
+    else
+    {
+      st.pop();
+      if (st.empty())
+      {
+        st.push(i);
+      }
+      else
+      {
+        maxLen = max(maxLen, i - st.top());
+      }
+    }
+  }
+  return maxLen;
+}
+
+int main()
+{
+  string s = ")()())";
+  cout << longestValidParentheses(s);
+  return 0;
+}
